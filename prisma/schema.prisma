@@ -1,16 +1,30 @@
 // Prisma Schema
-// Default: SQLite for local development
-// For deployed apps, switch to Neon PostgreSQL:
-//   provider = "postgresql"
-//   url      = env("DATABASE_URL")
+// Default: PostgreSQL via Neon (free tier, scale-ready)
+// For local-only tools, switch to SQLite:
+//   provider = "sqlite"
+//   url      = "file:./app.db"
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-// Add project-specific models below
+// Add project-specific models below.
+//
+// IMPORTANT: Include `userId` on all user-facing tables.
+// For now, default to "default" — when auth is added later,
+// populate from session. No data migration needed.
+//
+// Example:
+//
+// model Project {
+//   id        String   @id @default(cuid())
+//   userId    String   @default("default")
+//   title     String
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }
